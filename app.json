@@ -1,25 +1,59 @@
 {
   "expo": {
-    "name": "zorabihealth-mobile",
+    "name": "ZorabiHealth",
     "slug": "zorabihealth-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "scheme": "zorabihealth",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.zorabihealth.mobile"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#083b7f",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "package": "com.zorabihealth.zorabihealth",
+      "predictiveBackGestureEnabled": false,
+      "googleServicesFile": "./google-services.json",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "ZorabiHealth needs camera access to scan QR codes for device pairing."
+        }
+      ],
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "color": "#2F6BFF"
+        }
+      ],
+      "expo-background-task"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "5498f67e-194c-4bf2-8551-b9573ffea172"
+      }
+    },
+    "owner": "krishna_r15"
   }
 }
